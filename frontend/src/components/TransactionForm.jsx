@@ -13,7 +13,7 @@ export default function TransactionForm({ onAdd }) {
     if (!title || !amount) return;
 
     try {
-      const response = await axios.post("http://localhost:4000/api/transactions", {
+      const response = await axios.post("https://budget-tracker-mvp.onrender.com/api/transactions", {
         title,
         amount: Number(amount),
         category,

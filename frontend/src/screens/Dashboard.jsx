@@ -9,7 +9,7 @@ export default function Dashboard() {
   useEffect(() => {
     const fetchTransactions = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/api/transactions");
+        const response = await axios.get("https://budget-tracker-mvp.onrender.com/api/transactions");
         setTransactions(response.data);
       } catch (error) {
         console.error("Error fetching transactions:", error);
@@ -24,7 +24,7 @@ export default function Dashboard() {
 
   const handleDeleteTransaction = async (id) => {
     try {
-      await axios.delete(`http://localhost:4000/api/transactions/${id}`);
+      await axios.delete(`https://budget-tracker-mvp.onrender.com/api/transactions/${id}`);
       setTransactions((prev) => prev.filter((t) => t.id !== id));
     } catch (error) {
       console.error("Error deleting transaction:", error);
